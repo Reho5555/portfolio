@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TokenEstate: Turning Home Equity into Tokens — Kai-Yi Lee</title>
+  <meta name="description" content="A real-estate tokenization business model that lets homeowners raise cash without selling or moving out. National second place, CTBC FinTech Competition 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">Team competition · CTBC FinTech Competition · 2025</p>
+      <h1>TokenEstate: Turning Home Equity into Tokens</h1>
+      <p class="lede">A security-token platform that lets a homeowner sell part of a home's value to small investors, raising cash without selling the home or moving out. It won national second place at the CTBC FinTech Competition.</p>
+      <dl class="meta"><div><dt>Team</dt><dd>Six students</dd></div><div><dt>My part</dt><dd>Led the team and shaped the security token offering (STO) business model: technical feasibility, market research, compliance and risk</dd></div><div><dt>Result</dt><dd>National second place, CTBC FinTech Competition (April–June 2025), which led to an internship offer at CTBC Bank</dd></div><div><dt>Topics</dt><dd>Real-world asset (RWA) tokenization, special purpose vehicles, smart contracts, Taiwan's STO sandbox</dd></div></dl>
+
+<h2>The problem</h2>
+<p>A home is most people's largest asset, but it is hard to turn into cash. We listed five pain points:</p>
+<ol>
+  <li>Homes are illiquid: owners cannot sell a small part of one.</li>
+  <li>Owners who want to lower their mortgage burden have few options besides more borrowing, which affects credit and adds fixed repayments.</li>
+  <li>An owner who sells part of a home's value worries about losing the right to live in it and to decide what happens to it.</li>
+  <li>Small investors cannot take part in a single property's growth: the entry price is high and information is uneven.</li>
+  <li>Developers and sellers wait a long time for cash before they can start the next project.</li>
+</ol>
+
+<h2>How it works</h2>
+<div class="gallery">
+  <figure><img src="../assets/img/tokenestate-process.jpg" alt="Five-step process: application and review, SPV set-up, token issue, investor subscription, cash to the owner" loading="lazy" width="1280" height="720"><figcaption>Slide from our deck (in Chinese): the five steps from application to cash in the owner's hands.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li><strong>Apply and review.</strong> The owner submits the property's details and chooses a token type.</li>
+  <li><strong>Set up an SPV.</strong> The property is registered to a special purpose vehicle, with the owner as its main shareholder.</li>
+  <li><strong>Issue tokens.</strong> The platform writes the chosen terms into a smart contract and issues the tokens.</li>
+  <li><strong>Investors subscribe</strong> after KYC and anti-money-laundering checks.</li>
+  <li><strong>Cash goes to the owner,</strong> less the platform's fee.</li>
+</ol>
+
+<h2>Three token designs</h2>
+<p>Tokens never carry the right to live in the home. Each design fits a different owner:</p>
+<div class="table-wrap"><table><thead><tr><th>Token</th><th>What the investor gets</th><th>What the owner keeps</th><th>Fits an owner who…</th></tr></thead><tbody>
+<tr><td>Buyback token</td><td>A share of the value, bought back at a premium agreed in advance</td><td>Residence; full ownership again after buyback</td><td>needs cash for a short time but wants to keep the home</td></tr>
+<tr><td>Convertible yield token</td><td>Rental income first; a share of ownership if the owner does not buy back in time</td><td>Residence and control at first</td><td>is not yet sure of their finances but needs working capital</td></tr>
+<tr><td>Profit-sharing token</td><td>A share of future gains when the home is sold or revalued</td><td>Full ownership, residence and decisions</td><td>wants to hold long term but release some value now</td></tr>
+</tbody></table></div>
+
+<h3>Example cases from our deck</h3>
+<ul>
+  <li>A studio in Taichung worth about NT$8 million; the owner needs NT$2 million to start a business: <strong>buyback token</strong>.</li>
+  <li>A rented studio in Kaohsiung earning about NT$20,000 a month; the owner wants three years of rent (NT$720,000) now: <strong>convertible yield token</strong>.</li>
+  <li>A home in Taipei bought for NT$12 million ten years ago, now worth about NT$30 million; the owner wants to release some of the gain: <strong>profit-sharing token</strong>.</li>
+</ul>
+
+<h2>Who would use it</h2>
+<div class="table-wrap"><table><thead><tr><th>Target group</th><th>Starting base</th><th>Filters applied</th><th class="num">Per user</th><th class="num">Potential size</th></tr></thead><tbody>
+<tr><td>Homeowners with a mortgage</td><td>About 2.7 million mortgage accounts in Taiwan</td><td>30% (owned 5+ years, price up, still paying) × 20% (equity above 50%, wants cash without moving)</td><td class="num">NT$5 million</td><td class="num">NT$800 billion</td></tr>
+<tr><td>Small investors</td><td>More than 11 million active securities accounts</td><td>10% (open to new assets) × 30% (interested in small property investments)</td><td class="num">NT$100,000</td><td class="num">NT$33 billion</td></tr>
+<tr><td>Banks' mortgage and trust units</td><td>More than NT$10 trillion of real-estate assets at large and mid-size banks</td><td>2% suitable for tokenization</td><td class="num">—</td><td class="num">NT$200 billion</td></tr>
+</tbody></table></div>
+<p class="chart-note">Market-sizing estimates from our deck. Developers were a fourth target group, without a size estimate.</p>
+
+<h2>Costs and plan</h2>
+<div class="stats"><div class="stat"><span class="stat-num">NT$100–150M</span><span class="stat-label">technology build</span></div><div class="stat"><span class="stat-num">NT$12–15M</span><span class="stat-label">operations and infrastructure, per year</span></div><div class="stat"><span class="stat-num">NT$12–15M</span><span class="stat-label">team, per year</span></div><div class="stat"><span class="stat-num">NT$5–8M</span><span class="stat-label">security and audits</span></div></div>
+<p>Compliance and legal work was estimated at NT$3–5 million and marketing at NT$1.5–2.5 million. The rollout had three phases: build awareness and test demand with a free tokenization simulator (months 1–6); launch a basic platform and partner with developers (years 1–2); then add more property types, bundle with the bank's insurance and loan products, and expand abroad (years 3–5).</p>
+
+<h2>Why it could work</h2>
+<ul>
+  <li><strong>Flexibility:</strong> three token designs let owners choose between cash now and keeping control.</li>
+  <li><strong>Lower entry than REITs,</strong> with transaction information updated in real time.</li>
+  <li><strong>Fits current rules:</strong> the SPV-plus-income-rights structure follows the Financial Supervisory Commission's STO sandbox.</li>
+  <li><strong>Built for a bank:</strong> CTBC's mortgage customers and trust experience give the platform a starting base and trust.</li>
+</ul>
+
+<p class="credit">Team project by six students for the CTBC FinTech Competition, 2025. All market sizes and costs are the team's estimates from our competition deck. The slide is from our deck.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><a class="prev" href="ai-maternity-insurance.html"><span>Previous</span>AI Maternity Guardian Insurance</a><a class="next" href="leo-satellite-supply-chain.html"><span>Next</span>The Low-Earth-Orbit Satellite Supply Chain</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
