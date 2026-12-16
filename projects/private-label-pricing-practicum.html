@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private-Label Pricing for a Grocery Wholesaler — Kai-Yi Lee</title>
+  <meta name="description" content="A consulting-style analysis of private-label pricing for a grocery wholesaler, and the standard metric that would have misled them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">Team project · BADM 550 Business Practicum · Fall 2026</p>
+      <h1>Private-Label Pricing for a Grocery Wholesaler</h1>
+      <p class="lede">A four-person team analyzed how a regional grocery wholesale cooperative prices its own store brands in five condiment, dressing and spread categories, and presented the findings to the company's pricing team.</p>
+      <dl class="meta"><div><dt>Team</dt><dd>Four students, working with the partner's pricing team</dd></div><div><dt>My part</dt><dd>Built the table that pairs store-brand items with comparable national-brand items, and ran the cost pass-through, below-list-cost and price-elasticity analyses</dd></div><div><dt>Tools</dt><dd>Python (pandas), Jupyter, Excel, PowerPoint</dd></div><div><dt>Data</dt><dd>The partner's own product, cost and suggested-price data over six quarters. The data is confidential, so this page describes the questions, methods and lessons, and shows no company figures.</dd></div></dl>
+
+<h2>The questions</h2>
+<p>The partner sells a mainstream store brand priced below national brands, and a value brand priced below that. We answered four questions for our categories:</p>
+<ol>
+  <li>How far below the national brand does the store brand sit, and is that gap consistent?</li>
+  <li>When a supplier changes its cost, how often does the wholesaler change its price to stores, and by how much?</li>
+  <li>How often is the value brand sold to stores below list cost?</li>
+  <li>How do store orders respond to price changes (own-price and cross-price elasticity)?</li>
+</ol>
+
+<h2>How we worked</h2>
+<ul>
+  <li>Built an analysis table that pairs each store-brand item with a comparable national-brand item, keeping only pairs whose package sizes can be compared, and treating missing, zero and one-cent prices as blank.</li>
+  <li>Set minimum-data rules before reporting anything: a category is reported only when it has enough items or price changes, so a few items cannot produce a headline.</li>
+  <li>Chose the level of analysis on purpose: we counted each item once rather than once per quarter, and used the median rather than the average, because the company asks about the typical item and a few extreme items would pull an average.</li>
+  <li>Compared our categories with company-wide benchmarks, and checked our reading of the numbers in interviews with the company's category managers.</li>
+</ul>
+
+<h2>The finding that mattered most: a standard formula that would have misled the client</h2>
+<p>The course's standard pass-through measure takes the median of (price change ÷ cost change) across rows. For our categories it returned zero, which reads as "the company absorbs every supplier cost change as a matter of policy." That is not what the data says.</p>
+<p>Two things went wrong. Most rows have no price change, so the middle ratio is zero. And the same price is copied into one row per regional division, so rows overstate the number of real pricing decisions. We replaced the single number with two questions: how often does the company move its price after a cost change, and when it does move, how much of the change does it pass on? The answer was different: managers usually hold the price, but when they act, they pass on nearly all of the change. That turns a misleading "policy" into a real question for the client: are these holds planned, and what do they cost in margin?</p>
+
+<h3>An illustrative example</h3>
+<p class="chart-note">Hypothetical numbers for illustration only. They are not the partner's data.</p>
+<div class="table-wrap"><table><thead><tr><th>Cost change</th><th class="num">Cost change %</th><th class="num">Price change %</th><th class="num">Ratio</th></tr></thead><tbody>
+<tr><td>A</td><td class="num">+5%</td><td class="num">0%</td><td class="num">0.00</td></tr>
+<tr><td>B</td><td class="num">+4%</td><td class="num">0%</td><td class="num">0.00</td></tr>
+<tr><td>C</td><td class="num">+6%</td><td class="num">0%</td><td class="num">0.00</td></tr>
+<tr><td>D</td><td class="num">+3%</td><td class="num">0%</td><td class="num">0.00</td></tr>
+<tr><td>E</td><td class="num">+5%</td><td class="num">+5%</td><td class="num">1.00</td></tr>
+<tr><td>F</td><td class="num">+8%</td><td class="num">0%</td><td class="num">0.00</td></tr>
+<tr><td>G</td><td class="num">−4%</td><td class="num">0%</td><td class="num">0.00</td></tr>
+<tr><td>H</td><td class="num">+6%</td><td class="num">+5.7%</td><td class="num">0.95</td></tr>
+</tbody></table></div>
+<p class="callout">The median ratio is 0.00, which suggests no cost is ever passed on. Asking two questions instead: the price moved after 2 of 8 cost changes (25%), and when it moved, the ratio was 0.95 to 1.00, so nearly all of the change was passed on.</p>
+
+<h2>Other lessons</h2>
+<ul>
+  <li><strong>One category number can hide its shelves.</strong> A category-level median price gap described almost none of the shelves inside it. Gaps differed widely between shelves, and even between similar items on the same shelf, so we recommended setting gap targets by shelf rather than by category.</li>
+  <li><strong>"Below list cost" is not "at a loss."</strong> Suppliers may give discounts that are not recorded in the list cost, so we reported how often the value brand was priced below list cost, not that it lost money.</li>
+  <li><strong>Know what the data cannot say.</strong> Store orders are shipments, not shopper purchases; the data has no promotions; and the company benchmarks against a competitor's prices that we did not have. We described the gaps rather than judging them.</li>
+</ul>
+
+<h2>Recommendations to the client</h2>
+<ol>
+  <li>Category managers should check whether price holds after cost increases are planned, and what they cost in margin.</li>
+  <li>Set store-brand gap targets by shelf, not by category, and review items that sit far from their shelf.</li>
+  <li>Decide value-brand investment category by category, since how often it is priced below list cost varies widely.</li>
+</ol>
+
+<p class="credit">Team project by four students for BADM 550 Business Practicum, University of Illinois Urbana-Champaign, in partnership with a regional grocery wholesale cooperative. The partner's data is confidential and is not shown; the example table uses made-up numbers. AI use: Claude and Claude Code were used during the project.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><a class="prev" href="college-town-home-prices.html"><span>Previous</span>College-Town Home Prices Dashboard</a><a class="next" href="ai-maternity-insurance.html"><span>Next</span>AI Maternity Guardian Insurance</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
