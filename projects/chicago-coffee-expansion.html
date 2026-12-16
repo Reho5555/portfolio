@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Should a Coffee Chain Open Next in Chicago? — Kai-Yi Lee</title>
+  <meta name="description" content="A four-person team built a data warehouse from four public Chicago datasets and ranked all 77 community areas for a coffee chain&#x27;s expansion manager. Our answer: visit Irving Park and Austin first.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">Team project · BADM 554 Enterprise Database Management · Fall 2026</p>
+      <h1>Where Should a Coffee Chain Open Next in Chicago?</h1>
+      <p class="lede">A four-person team built a data warehouse from four public Chicago datasets and ranked all 77 community areas for a coffee chain's expansion manager. Our answer: visit Irving Park and Austin first.</p>
+      <dl class="meta"><div><dt>Team</dt><dd>AN2 Team 01 “Matcha Mousse”: Jia-Yun Liu, Kai-Yi Lee, Yiqing Liu, Yanbing Zhao</dd></div><div><dt>My part</dt><dd>The CTA rail-ridership pipeline, the validation checks, and presenting the validation slide</dd></div><div><dt>Tools</dt><dd>SQL, DuckDB, BigQuery, Python (pandas), Parquet</dd></div><div><dt>Data</dt><dd>American Community Survey 2019–2023, CTA ‘L’ ridership 2025, Cook County parcels 2024, Chicago business licenses (as of 2026-09-08)</dd></div></dl>
+
+<h2>The question</h2>
+<p>Which Chicago community areas combine strong resident demand, high rail foot traffic and commercial space, but relatively few existing coffee shops? The stakeholder is an expansion manager who needs a short list of neighborhoods for site visits.</p>
+
+<h2>How we answered it</h2>
+<p>No two of our sources shared a key, so each teammate built a pipeline that mapped their source to <code>area_num</code>, Chicago's community-area number from 1 to 77. Census demographics matched by community name, rail stations by their coordinates inside the community polygons, parcels by PIN, and business licenses by their community number. The warehouse holds one row per community area per evaluation year.</p>
+<p>Each area's <strong>opportunity score</strong> is the equal-weight average of four percentiles from 0 to 1:</p>
+<ul>
+  <li><strong>Demand:</strong> residents aged 25–49 and households earning $75k or more</li>
+  <li><strong>Rail:</strong> annual CTA rail rides at stations in the area</li>
+  <li><strong>Space:</strong> commercial parcel count</li>
+  <li><strong>Competition:</strong> coffee locations per 10,000 residents, where fewer scores higher</li>
+</ul>
+
+<h2>The result</h2>
+<div class="bars" role="img" aria-label="Bar chart">
+<div class="bar-row hl"><span class="bar-label">Irving Park</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-value">0.816</span></div>
+<div class="bar-row hl"><span class="bar-label">Austin</span><span class="bar-track"><span class="bar" style="width:99.6%"></span></span><span class="bar-value">0.813</span></div>
+<div class="bar-row"><span class="bar-label">West Town</span><span class="bar-track"><span class="bar" style="width:92.9%"></span></span><span class="bar-value">0.758</span></div>
+<div class="bar-row"><span class="bar-label">Near North Side</span><span class="bar-track"><span class="bar" style="width:92.3%"></span></span><span class="bar-value">0.753</span></div>
+<div class="bar-row"><span class="bar-label">Logan Square</span><span class="bar-track"><span class="bar" style="width:90.7%"></span></span><span class="bar-value">0.740</span></div>
+</div>
+<p class="chart-note">Opportunity score, top 5 of 75 ranked community areas (evaluation year 2026).</p>
+<div class="table-wrap"><table><thead><tr><th class="num">Rank</th><th>Community area</th><th class="num">Score</th><th class="num">Demand</th><th class="num">Rail</th><th class="num">Space</th><th class="num">Competition</th></tr></thead><tbody>
+<tr><td class="num">1</td><td>Irving Park</td><td class="num">0.816</td><td class="num">0.872</td><td class="num">0.824</td><td class="num">0.824</td><td class="num">0.743</td></tr>
+<tr><td class="num">2</td><td>Austin</td><td class="num">0.813</td><td class="num">0.899</td><td class="num">0.703</td><td class="num">0.946</td><td class="num">0.703</td></tr>
+<tr><td class="num">3</td><td>West Town</td><td class="num">0.758</td><td class="num">0.993</td><td class="num">0.946</td><td class="num">0.959</td><td class="num">0.135</td></tr>
+<tr><td class="num">4</td><td>Near North Side</td><td class="num">0.753</td><td class="num">0.986</td><td class="num">0.986</td><td class="num">0.986</td><td class="num">0.054</td></tr>
+<tr><td class="num">5</td><td>Logan Square</td><td class="num">0.740</td><td class="num">0.946</td><td class="num">0.919</td><td class="num">0.892</td><td class="num">0.203</td></tr>
+</tbody></table></div>
+<p>West Town and Near North Side have the strongest demand and rail traffic in the city, but they are already full of coffee shops (competition scores of 0.135 and 0.054). Irving Park and Austin are nearly tied, and they are the only two areas that stay in the top five when demand, rail or competition is given double weight. Oakland and Burnside are listed but not ranked, because their coffee counts are unknown, not zero.</p>
+<p class="callout"><strong>Recommendation:</strong> schedule site visits in Irving Park and Austin first, and check current storefront listings there, because a commercial parcel count is not proof of an available storefront.</p>
+
+<h2>The check that changed our answer</h2>
+<p>Our first milestone screened areas by a cut-off of at least 1,000,000 rail rides. A validation check showed that this screen kept only 24 of 77 areas and silently dropped all 35 areas with no rail station. We replaced it with a full ranking that keeps every area and gives no-station areas the lowest rail score. Every warehouse total must equal its owner's own file before the build succeeds: 2,647,621 residents, 111,165,492 rail rides, 1,250 coffee candidates and 48,665 commercial parcels.</p>
+
+<h2>The final presentation</h2>
+<p>Our five-slide deck, presented on December 8, 2026. The deck is generated from the warehouse with a Python script, so every number on it comes from a query.</p>
+<div class="gallery">
+  <figure><img src="../assets/img/coffee-slide-1.jpg" alt="Title slide: Which Chicago areas should a coffee chain visit first? with the four team members and their data sources" loading="lazy"><figcaption>1. Title and question</figcaption></figure>
+  <figure><img src="../assets/img/coffee-slide-2.jpg" alt="Slide: Visit Irving Park and Austin first, with a bar chart of the top five opportunity scores" loading="lazy"><figcaption>2. The answer</figcaption></figure>
+  <figure><img src="../assets/img/coffee-slide-3.jpg" alt="Slide: Four sources, one row per area, showing how each source feeds the fact table and the ranking" loading="lazy"><figcaption>3. The warehouse</figcaption></figure>
+  <figure><img src="../assets/img/coffee-slide-4.jpg" alt="Slide: The check that changed our answer, before and after the ranking" loading="lazy"><figcaption>4. Validation (my slide)</figcaption></figure>
+  <figure><img src="../assets/img/coffee-slide-5.jpg" alt="Slide: What the ranking cannot tell you, with three limits and the AI attribution" loading="lazy"><figcaption>5. Limits and AI use</figcaption></figure>
+</div>
+
+<h2>Limits</h2>
+<ul>
+  <li>Equal weights are a choice: we had no stakeholder evidence to favor one factor, so we tested double weights instead. Ranks 3 to 5 move under those tests.</li>
+  <li>Demand and space are totals, not per-resident rates, so larger areas score higher on them.</li>
+  <li>The sources cover different periods (census 2019–2023, parcels 2024, rail 2025, licenses 2026). Each period is kept in its own column rather than hidden behind the evaluation year.</li>
+</ul>
+<p class="credit">Team work by Jia-Yun Liu, Kai-Yi Lee, Yiqing Liu and Yanbing Zhao for BADM 554 at the University of Illinois Urbana-Champaign. Data: U.S. Census Bureau American Community Survey; Chicago Transit Authority and City of Chicago Data Portal; Cook County Assessor; City of Chicago business licenses. Claude Code drafted the build script, data contract and ranking query; the team changed its station-boundary rule, chose the weights and recomputed every score independently, as disclosed on the final slide.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><span></span><a class="next" href="college-town-home-prices.html"><span>Next</span>College-Town Home Prices Dashboard</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
