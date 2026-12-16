@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Maternity Guardian Insurance — Kai-Yi Lee</title>
+  <meta name="description" content="A dynamic-premium maternity insurance design that scores pregnancy risk from published clinical odds ratios. National second place, Prudential AI Hackathon 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">Team competition · Prudential AI Hackathon · 2025</p>
+      <h1>AI Maternity Guardian Insurance</h1>
+      <p class="lede">An insurance design that follows a woman from egg freezing through pregnancy to the year after birth, and prices cover from a risk score built on published clinical evidence. It won national second place at the Prudential AI Hackathon.</p>
+      <dl class="meta"><div><dt>Team</dt><dd>Three students</dd></div><div><dt>My part</dt><dd>Led the team. Rebuilt the pregnancy risk model on clinical evidence after the first round, and turned published odds ratios into model weights</dd></div><div><dt>Result</dt><dd>National second place, Prudential AI Hackathon (March–July 2025)</dd></div><div><dt>Evidence used</dt><dd>ACOG, WHO antenatal care guidelines, UpToDate, Taiwan guidance on gestational diabetes, and a TEFA survey of Taiwanese women</dd></div></dl>
+
+<h2>The problem</h2>
+<p>Egg freezing in Taiwan grew more than thirtyfold from 2013 to 2023, yet few women who consider it go ahead. Cost, unknown risk and the lack of insurance were the biggest barriers. Traditional maternity policies price by age alone, leave out complications such as gestational diabetes, and require slow manual claims.</p>
+<div class="bars" role="img" aria-label="Bar chart: share of Taiwanese women at each step from wanting children to freezing eggs">
+<div class="bar-row"><span class="bar-label">Taiwanese women</span><span class="bar-track"><span class="bar" style="width:100%"></span></span><span class="bar-value">100%</span></div>
+<div class="bar-row"><span class="bar-label">Willing to have children</span><span class="bar-track"><span class="bar" style="width:50%"></span></span><span class="bar-value">50%</span></div>
+<div class="bar-row"><span class="bar-label">Have considered egg freezing</span><span class="bar-track"><span class="bar" style="width:28%"></span></span><span class="bar-value">28%</span></div>
+<div class="bar-row hl"><span class="bar-label">Have frozen eggs</span><span class="bar-track"><span class="bar" style="width:4.3%"></span></span><span class="bar-value">4.3%</span></div>
+</div>
+<p class="chart-note">Source: Taiwan Egg Freezing Association (TEFA) survey of women's fertility intentions, as cited in our deck.</p>
+
+<h2>The design: three stages</h2>
+<div class="gallery">
+  <figure><img src="../assets/img/maternity-three-stages.jpg" alt="Slide showing three stages: preparing for pregnancy, pregnancy, and after birth, with the AI features of each stage" loading="lazy" width="1280" height="720"><figcaption>Slide from our final deck (in Chinese): preparing for pregnancy, pregnancy, and after birth.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li><strong>Preparing for pregnancy.</strong> A wearable records the user's first two weeks to set a personal baseline. Scores follow weekly or monthly trends rather than single days, SHAP values explain each change, and the app suggests small actions (for example, a ten-minute breathing exercise when heart-rate variability is low). Four weeks on target unlock an egg-freezing subsidy, confirmed by a hospital check.</li>
+  <li><strong>Pregnancy.</strong> A dynamic risk score from each prenatal check recommends one of three cover modules, and a monthly points system rewards healthy habits.</li>
+  <li><strong>After birth.</strong> A newborn risk index and a postpartum health index for the mother recommend follow-on cover.</li>
+</ol>
+<div class="gallery">
+  <figure><img src="../assets/img/maternity-app-screens.jpg" alt="Three app screen mock-ups with encouraging messages and health scores" loading="lazy" width="1280" height="720"><figcaption>App mock-ups: every message is written to encourage rather than alarm (the user name is a placeholder).</figcaption></figure>
+</div>
+
+<h2>The risk model: from clinical evidence to weights</h2>
+<p>In the first round, judges asked how our risk factors were linked to real outcomes; we had no claims data. I went to clinical sources instead. Each risk factor's odds ratio or relative risk comes from a published guideline, and the values are standardized into weights:</p>
+<div class="table-wrap"><table><thead><tr><th>Risk factor</th><th class="num">OR or RR</th><th>Source</th></tr></thead><tbody>
+<tr><td>Gestational hypertension</td><td class="num">OR = 3.5</td><td>ACOG 2020, Taiwan MFM</td></tr>
+<tr><td>Gestational diabetes</td><td class="num">RR = 2.5</td><td>Taiwan gestational diabetes guidance</td></tr>
+<tr><td>Maternal age over 35</td><td class="num">OR = 1.8</td><td>UpToDate</td></tr>
+<tr><td>Ultrasound abnormality (e.g. fetal position)</td><td class="num">RR = 3.0</td><td>WHO ANC Guidelines</td></tr>
+<tr><td>Abnormal urine protein</td><td class="num">OR = 2.2</td><td>ACOG</td></tr>
+<tr><td>Abnormal weight</td><td class="num">OR = 1.6</td><td>UpToDate</td></tr>
+</tbody></table></div>
+<p>The total risk score is R<sub>i</sub> = Σ(w<sub>i</sub> × x<sub>i</sub>), between 0 and 1. It recommends a cover module, and the user decides whether to buy it:</p>
+<div class="table-wrap"><table><thead><tr><th>Risk score</th><th>Recommended cover</th></tr></thead><tbody>
+<tr><td>R<sub>i</sub> ≤ 0.4</td><td>Basic: standard medical cover</td></tr>
+<tr><td>0.4 &lt; R<sub>i</sub> ≤ 0.7</td><td>Advanced: adds maternal and infant cover, or gestational diabetes and hypertension riders</td></tr>
+<tr><td>R<sub>i</sub> &gt; 0.7</td><td>High risk: adds premature-birth ICU, postpartum mental health and rare-disease cover</td></tr>
+</tbody></table></div>
+
+<h2>Rewarding healthy habits</h2>
+<div class="table-wrap"><table><thead><tr><th>Monthly points</th><th>Reward</th></tr></thead><tbody>
+<tr><td>8–10 (top)</td><td>Premium discount voucher (3%–5%)</td></tr>
+<tr><td>5–7 (good)</td><td>Prize draw (health products, devices)</td></tr>
+<tr><td>3–4 (basic)</td><td>Points for the rewards store</td></tr>
+<tr><td>Below 3</td><td>Health reminders and personal suggestions</td></tr>
+</tbody></table></div>
+<p class="chart-note">Points come from blood-pressure stability, heart-rate variability, diet and exercise logs, completed prenatal checks (2 points), sleep, and daily steps.</p>
+
+<h2>Expected impact</h2>
+<p>The deck projected that the insurer's claims rate would fall by 10–15% and that the conversion rate to purchase would rise by 15–20%. These are the team's estimates, not measured results.</p>
+
+<p class="credit">Team project by three students for the Prudential AI Hackathon (Prudential Life Insurance Taiwan, Innovation Lab), 2025. Clinical figures are taken from the sources named in the table. Slides are from our team's final deck.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><a class="prev" href="private-label-pricing-practicum.html"><span>Previous</span>Private-Label Pricing for a Grocery Wholesaler</a><a class="next" href="tokenestate.html"><span>Next</span>TokenEstate: Turning Home Equity into Tokens</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
