@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grouping Event Photos: Hierarchical Clustering vs K-means — Kai-Yi Lee</title>
+  <meta name="description" content="A comparison of hierarchical clustering and K-means for grouping photos of social events, scene by scene.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">Two-person project · National Chengchi University · Fall 2025</p>
+      <h1>Grouping Event Photos: Hierarchical Clustering vs K-means</h1>
+      <p class="lede">We grouped a large set of photos from social events with two clustering methods and compared the groups scene by scene. Hierarchical clustering produced groups a person would recognize; K-means grouped photos by color and light.</p>
+      <dl class="meta"><div><dt>Team</dt><dd>Two students; each section of the report names its author</dd></div><div><dt>My part</dt><dd>The summary, three of the five scene analyses (stage performances, corporate banquets and award ceremonies, black-and-white photos), and the evaluation and conclusion with my teammate</dd></div><div><dt>Methods</dt><dd>Hierarchical clustering, K-means clustering, visual comparison of the clusters</dd></div><div><dt>Data</dt><dd>Photos of social events such as banquets, performances, family activities and business meetings</dd></div></dl>
+
+<h2>The question</h2>
+<p>If you want to sort event photos by what is happening in them, which clustering method gets closer to how a person would sort them? We ran both methods on the same photos and inspected the clusters each one produced for five kinds of scene.</p>
+
+<h2>Scene by scene</h2>
+<div class="table-wrap"><table><thead><tr><th>Scene</th><th>Hierarchical clustering</th><th>K-means</th><th>Analysis by</th></tr></thead><tbody>
+<tr><td>Stage performances and galas</td><td>Clear themes; separates dance from other stage events</td><td>Even cluster sizes, but different activities mixed together</td><td>Me</td></tr>
+<tr><td>Corporate banquets and award ceremonies</td><td>Consistent photo types; keeps group photos and award close-ups in related but separate groups</td><td>Driven by color: a red backdrop pulls unrelated events into one group</td><td>Me</td></tr>
+<tr><td>Black-and-white photos</td><td>Keeps "people interacting" together rather than grouping only by the lack of color</td><td>Less precise; ignores what the photo shows</td><td>Me</td></tr>
+<tr><td>Parent-and-child activities</td><td>Photos with similar parent-child interaction grouped together</td><td>Mixed with other crowd scenes</td><td>Teammate</td></tr>
+<tr><td>Business meetings and forums</td><td>Groups by how formal the event is</td><td>Even sizes, but casual and formal events mixed</td><td>Teammate</td></tr>
+</tbody></table></div>
+
+<h2>What we concluded</h2>
+<h3>Where hierarchical clustering does better</h3>
+<ul>
+  <li><strong>Meaning:</strong> it keeps the similarity between photos as it merges them, without forcing an early split, so related photos build up into a coherent group.</li>
+  <li><strong>Consistent themes:</strong> photos in a group tend to show the same kind of activity, with little noise.</li>
+  <li><strong>Overall structure:</strong> it picks up layout and interaction patterns, such as how people are arranged in a black-and-white group photo, not only pixel colors.</li>
+</ul>
+<h3>Where K-means falls short</h3>
+<ul>
+  <li><strong>Surface features:</strong> it relies on color, brightness and composition, so it misses what the event is.</li>
+  <li><strong>Confused sub-types:</strong> when two different events look alike, for example a formal award ceremony and a lively dance show under the same red lighting, it puts them in one group.</li>
+</ul>
+<p class="callout">For tasks that depend on understanding the type of event, such as telling a serious award ceremony from a high-energy stage show, hierarchical clustering gives groups that are more consistent and easier to explain, without choosing the number of clusters in advance.</p>
+<p>The photos themselves are not shown here because they include people's faces.</p>
+
+<p class="credit">Two-person project at National Chengchi University, Fall 2025. I wrote the summary and the analyses of performances, banquets and awards, and black-and-white photos; my teammate wrote the parent-and-child and business-meeting analyses; we wrote the evaluation and conclusion together.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><a class="prev" href="sustainable-ecosystem-fund.html"><span>Previous</span>A Closed-End Fund for Local Sustainability Projects</a><a class="next" href="../index.html#work"><span>Back to</span>All projects</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
