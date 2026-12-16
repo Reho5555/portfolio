@@ -15,3 +15,10 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** A home page with an About section, a contact section and a list of projects; plain HTML and CSS for GitHub Pages.
 - **Agent produced:** `index.html`, a first stylesheet, and the first four project pages.
 - **Checked or changed:** Rendered the team's final deck to images so the coffee project shows the actual slides. Removed two credit lines that claimed my predictions were written before AI, because the notebooks did not support that claim.
+
+## 2026-12-16: Design rounds
+
+- **Asked:** Make the site presentable to employers, then look at it and improve it.
+- **Round 1:** Warm editorial style (Fraunces headings, Inter body text, coffee-brown accent), project cards, and charts, tables and stat blocks built in plain HTML and CSS so each project shows its results on the page.
+- **Round 2:** After looking at the home page, the two cards with images sat unevenly next to six without, so the two featured projects now share a wider top row. On the coffee project, the four warehouse totals were buried in a sentence, so they became stat blocks.
+- **Round 3 (mobile):** Added a menu button for small screens, single-column cards, and bar charts whose labels sit above the bars. Checked every page at 375 px wide: no page scrolls sideways, no image is broken, and every internal link loads.
