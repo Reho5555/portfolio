@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The JOIN That Added 1,801 Rows: Auditing NYC Taxi Data — Kai-Yi Lee</title>
+  <meta name="description" content="Joining 36 million New York taxi trips to a 263-row zone table should never create rows. It did, and a row-count check traced the cause to duplicate keys in a public dataset.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">SQL analysis · BADM 554 · INNER and LEFT JOIN on BigQuery</p>
+      <h1>The JOIN That Added 1,801 Rows: Auditing NYC Taxi Data</h1>
+      <p class="lede">Joining 36 million New York taxi trips to a 263-row zone table should never create rows. It did, and a row-count check traced the cause to duplicate keys in a public dataset.</p>
+      <dl class="meta"><div><dt>My part</dt><dd>Individual assignment</dd></div><div><dt>Tools</dt><dd>SQL on Google BigQuery, Python (pandas-gbq) in Jupyter</dd></div><div><dt>Data</dt><dd>NYC TLC Yellow Taxi trips 2022 and taxi zone geometry, BigQuery public datasets</dd></div></dl>
+
+<h2>Two questions, two JOINs</h2>
+<ul>
+  <li><strong>For a pricing analyst:</strong> what are the average fare and tip in every valid pickup zone? An INNER JOIN is right, because trips with an unmappable zone code would distort per-zone averages.</li>
+  <li><strong>For an operations analyst:</strong> how many trips have a pickup zone that cannot be found in the lookup table? A LEFT JOIN is required, because an INNER JOIN would delete exactly the rows the analyst is looking for.</li>
+</ul>
+
+<h2>The row counts</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th class="num">Rows</th></tr></thead><tbody>
+<tr><td>Trips table (before any join)</td><td class="num">36,256,539</td></tr>
+<tr><td>Zone lookup table</td><td class="num">263</td></tr>
+<tr><td>After INNER JOIN</td><td class="num">35,747,183</td></tr>
+<tr><td>After LEFT JOIN</td><td class="num">36,258,340</td></tr>
+<tr><td>Trips with no matching zone</td><td class="num">511,157</td></tr>
+</tbody></table></div>
+<p>I predicted that the LEFT JOIN would return exactly as many rows as the trips table. Instead it returned <strong>1,801 more</strong>. A LEFT JOIN can only grow when the right-hand table has more than one row for the same key, so I checked for duplicate keys:</p>
+<pre class="code"><code>SELECT zone_id, COUNT(*) AS row_count
+FROM `bigquery-public-data.new_york_taxi_trips.taxi_zone_geom`
+GROUP BY zone_id
+HAVING COUNT(*) &gt; 1
+ORDER BY row_count DESC</code></pre>
+<p>Zone <strong>103</strong> appears three times and zone <strong>56</strong> twice, so every trip from those zones was duplicated. The numbers reconcile exactly: 35,747,183 matched rows plus 511,157 unmatched rows equals 36,258,340.</p>
+
+<h2>Why the JOIN type matters</h2>
+<p>Asked with an INNER JOIN, the operations question returns <strong>0 rows</strong>: an INNER JOIN never keeps unmatched trips, so the filter for a missing zone can never be true. A stakeholder would conclude there is no data-quality problem, when in fact 511,157 trips carry an unmappable zone code.</p>
+
+<h2>What I learned</h2>
+<p>I used to think a row count could only go down (INNER) or stay the same (LEFT). Duplicate keys on the right-hand side are a separate failure mode, and a before-and-after row count is the cheapest way to catch it. In later assignments I checked that every lookup table had unique keys before joining it.</p>
+<p class="credit">Data: NYC Taxi &amp; Limousine Commission, via Google BigQuery public datasets. AI assistant (Claude Sonnet 5) used to review queries and explain the inflated count; I ran the diagnostic query myself to confirm it, as recorded in the assignment's AI attribution log.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><a class="prev" href="cta-station-reconciliation.html"><span>Previous</span>Four Stations That Disappeared: Reconciling CTA Ridership</a><a class="next" href="population-growth.html"><span>Next</span>Fastest-Growing Countries, 2026–2036</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

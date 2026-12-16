@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relational or Document? Choosing a Database for Our Warehouse — Kai-Yi Lee</title>
+  <meta name="description" content="I loaded 1,000 films into a MongoDB-style document collection, tested where documents help and where they quietly give wrong answers, then made the call for my team&#x27;s coffee-expansion warehouse.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">Data modeling · BADM 554 · NoSQL module</p>
+      <h1>Relational or Document? Choosing a Database for Our Warehouse</h1>
+      <p class="lede">I loaded 1,000 films into a MongoDB-style document collection, tested where documents help and where they quietly give wrong answers, then made the call for my team's coffee-expansion warehouse.</p>
+      <dl class="meta"><div><dt>My part</dt><dd>Individual assignment</dd></div><div><dt>Tools</dt><dd>MongoDB query language (mongomock), DuckDB SQL, Python</dd></div><div><dt>Data</dt><dd>Pagila film-rental sample database: 1,000 films, 16 categories, 200 actors</dd></div></dl>
+
+<h2>The setup</h2>
+<p>Each film becomes one document, with its categories and actors nested inside it as arrays. The joins happen once, when the documents are built, so reading one film with its whole cast needs no join. Every document query was checked against the same question in SQL.</p>
+
+<h2>Two places where documents mislead</h2>
+<h3>1. Matching one actor, not two</h3>
+<p>Searching for films with FAY KILMER using two separate conditions matches a first name on one actor and a last name on a different actor in the same film:</p>
+<div class="table-wrap"><table><thead><tr><th>Query</th><th class="num">Films found</th></tr></thead><tbody>
+<tr><td>Two separate conditions</td><td class="num">29</td></tr>
+<tr><td><code>$elemMatch</code> (same actor)</td><td class="num">20</td></tr>
+<tr><td>SQL with the actor join</td><td class="num">20</td></tr>
+</tbody></table></div>
+<p>For another actor, GINA DEGENERES, both versions return 42, so <strong>a wrong query can look right</strong> on one test case.</p>
+
+<h3>2. The fan-out comes back</h3>
+<p>Counting films per category with <code>$unwind</code> gives 16 counts that add up to <strong>2,367</strong>, not 1,000, because most films sit in two or three categories. Each per-category figure is correct, but adding them up would overstate a total such as revenue by about 2.4 times. A grand total has to come from the 1,000 film documents before the unwind.</p>
+
+<h2>Where documents help: “empty” versus “unknown”</h2>
+<p>Three films have an empty actors list, and SQL agrees that three films have no cast rows. A document can also tell “no actors” apart from “cast never recorded” by leaving the field out. I tested this on three other films: the collection then held three states that add up to 1,000 (3 empty, 3 unknown, 994 with a cast). This is the same missing-versus-zero problem my team had with two community areas whose coffee-shop counts were unknown.</p>
+
+<h2>The decision for my team's project</h2>
+<p class="callout"><strong>My call: relational.</strong> Every question my team asks reads all 77 community areas, joins four sources on one shared key, and must reconcile totals back to each source. A relational design states that key once, enforces it, and lets us check every total with a query. Data is loaded in batches, not as many small writes, so the usual reasons for a document store do not apply.</p>
+<p>I also asked an AI assistant for the strongest honest case against my choice. The best one was <strong>columnar</strong> storage, and it is real: our engines, DuckDB and BigQuery, already store data by column. I concluded that columnar describes the storage engine, not a reason to give up the relational model. I would move part of the project to a document store only if we had to keep records whose structure really varies, such as scraped menus or opening hours per coffee shop.</p>
+<p class="credit">Data: Pagila sample database (a PostgreSQL port of the Sakila sample database), provided by the course. AI assistant (Claude Code, Claude Opus 5.5) used to argue both sides and draft queries, as recorded in the assignment's AI attribution log.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><a class="prev" href="talentsift-resume-screening.html"><span>Previous</span>TalentSift: A First-Pass Resume Screener, and Where It Fails</a><a class="next" href="../index.html#work"><span>Back to</span>All projects</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

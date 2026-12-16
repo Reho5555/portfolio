@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fastest-Growing Countries, 2026–2036 — Kai-Yi Lee</title>
+  <meta name="description" content="For an international development organization prioritizing infrastructure investment: which countries will grow fastest over the next decade? The answer looks nothing like the list of the largest countries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Kai-Yi Lee</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow">
+    <a class="back" href="../index.html#work">&larr; All projects</a>
+    <article class="project">
+      <p class="eyebrow">SQL analysis · BADM 554 · First queries on a cloud warehouse</p>
+      <h1>Fastest-Growing Countries, 2026–2036</h1>
+      <p class="lede">For an international development organization prioritizing infrastructure investment: which countries will grow fastest over the next decade? The answer looks nothing like the list of the largest countries.</p>
+      <dl class="meta"><div><dt>My part</dt><dd>Individual assignment</dd></div><div><dt>Tools</dt><dd>SQL on Google BigQuery, Python (pandas-gbq)</dd></div><div><dt>Data</dt><dd>U.S. Census Bureau International Data Base, midyear population estimates and projections (BigQuery public dataset)</dd></div></dl>
+
+<h2>The approach</h2>
+<p>The table stores one row per country per year, so 2026 and 2036 sit on different rows. Conditional aggregation puts both years side by side in a single query, with no join:</p>
+<pre class="code"><code>SELECT
+  country_name,
+  SUM(CASE WHEN year = 2026 THEN midyear_population END) AS pop_2026,
+  SUM(CASE WHEN year = 2036 THEN midyear_population END) AS pop_2036,
+  ROUND((SUM(CASE WHEN year = 2036 THEN midyear_population END)
+       - SUM(CASE WHEN year = 2026 THEN midyear_population END))
+       / SUM(CASE WHEN year = 2026 THEN midyear_population END) * 100, 2) AS growth_pct
+FROM `bigquery-public-data.census_bureau_international.midyear_population`
+WHERE year IN (2026, 2036)
+GROUP BY country_name
+ORDER BY growth_pct DESC
+LIMIT 10</code></pre>
+
+<h2>Projected population growth, 2026 to 2036</h2>
+<div class="bars" role="img" aria-label="Bar chart">
+<div class="bar-row"><span class="bar-label">Angola</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-value">38.3%</span></div>
+<div class="bar-row"><span class="bar-label">Malawi</span><span class="bar-track"><span class="bar" style="width:95.3%"></span></span><span class="bar-value">36.6%</span></div>
+<div class="bar-row"><span class="bar-label">Burundi</span><span class="bar-track"><span class="bar" style="width:91.8%"></span></span><span class="bar-value">35.2%</span></div>
+<div class="bar-row"><span class="bar-label">Chad</span><span class="bar-track"><span class="bar" style="width:85.2%"></span></span><span class="bar-value">32.7%</span></div>
+<div class="bar-row"><span class="bar-label">Zambia</span><span class="bar-track"><span class="bar" style="width:83.1%"></span></span><span class="bar-value">31.9%</span></div>
+<div class="bar-row"><span class="bar-label">Uganda</span><span class="bar-track"><span class="bar" style="width:81.4%"></span></span><span class="bar-value">31.2%</span></div>
+<div class="bar-row"><span class="bar-label">Guinea</span><span class="bar-track"><span class="bar" style="width:80.2%"></span></span><span class="bar-value">30.8%</span></div>
+<div class="bar-row"><span class="bar-label">Mali</span><span class="bar-track"><span class="bar" style="width:80.1%"></span></span><span class="bar-value">30.7%</span></div>
+<div class="bar-row"><span class="bar-label">Niger</span><span class="bar-track"><span class="bar" style="width:79.9%"></span></span><span class="bar-value">30.6%</span></div>
+<div class="bar-row"><span class="bar-label">Liberia</span><span class="bar-track"><span class="bar" style="width:76.2%"></span></span><span class="bar-value">29.2%</span></div>
+</div>
+<p class="chart-note">Top 10 countries by projected growth in midyear population.</p>
+
+<h2>Growth is not size</h2>
+<p>None of the ten largest countries appears among the ten fastest-growing. India (1.41 billion) and China (1.41 billion) lead on size, while all ten fastest-growing countries are in Sub-Saharan Africa. Angola is projected to add about 15.2 million people, growing from 39.8 million to 55.0 million.</p>
+<div class="table-wrap"><table><thead><tr><th>Largest in 2026</th><th class="num">Population</th></tr></thead><tbody>
+<tr><td>India</td><td class="num">1,409,416,720</td></tr>
+<tr><td>China</td><td class="num">1,407,631,130</td></tr>
+<tr><td>United States</td><td class="num">349,825,585</td></tr>
+<tr><td>Indonesia</td><td class="num">278,540,320</td></tr>
+<tr><td>Nigeria</td><td class="num">248,614,793</td></tr>
+</tbody></table></div>
+<p>For an organization deciding where infrastructure will be needed, the relative growth rate is the more useful signal: a country growing by a third in ten years needs new schools, roads and utilities faster than a much larger country that is barely growing.</p>
+
+<h2>How I checked it</h2>
+<p>I recalculated one country's growth by hand from its raw 2026 and 2036 values and confirmed that it matched the query. Before using AI, my own first attempt subtracted a column from itself and could never work, because the two years are on different rows. That is what led to the conditional-aggregation approach.</p>
+<p class="credit">Data: U.S. Census Bureau, International Data Base, via Google BigQuery public datasets. Projections are the Census Bureau's, not mine. AI assistant (Claude Sonnet) suggested the conditional-aggregation pattern, as recorded in the assignment's AI attribution log.</p>
+
+    </article>
+    <nav class="pager" aria-label="More projects"><a class="prev" href="nyc-taxi-join-audit.html"><span>Previous</span>The JOIN That Added 1,801 Rows: Auditing NYC Taxi Data</a><a class="next" href="talentsift-resume-screening.html"><span>Next</span>TalentSift: A First-Pass Resume Screener, and Where It Fails</a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Kai-Yi Lee</p>
+      <p><a href="https://www.linkedin.com/in/kai-lee-2a0180361">LinkedIn</a> · <a href="https://github.com/Reho5555">GitHub</a></p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
