@@ -1,6 +1,6 @@
 # Kai-Yi Lee — Portfolio
 
-My personal portfolio: an About page and eight project write-ups in data and business analytics, built from my graduate coursework at the University of Illinois Urbana-Champaign.
+My personal portfolio: an About page and eight project write-ups in data and business analytics, from my coursework at the University of Illinois Urbana-Champaign and National Chengchi University, a corporate practicum, national competitions and my own industry research.
 
 **Live site:** https://reho5555.github.io/portfolio/
 
