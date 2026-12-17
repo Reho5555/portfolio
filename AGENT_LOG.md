@@ -48,3 +48,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** To add a site icon, link previews for social sharing, and a custom 404 page.
 - **Agent produced:** A "KL" icon in the site's colors (SVG, plus PNG versions for older browsers and phones); Open Graph and Twitter tags on all nine pages, reusing each page's existing title and description, with one shared preview image; and a 404 page in the site's style that points visitors to the home page and the project list.
 - **Checked or changed:** All nine pages still fit 375 px; each page's icons load and its preview tags show the right title and URL. The 404 page uses absolute /portfolio/ paths so it also works for missing pages inside projects/, so it was checked on the live site after pushing.
+## 2026-12-17: Line illustrations on the project cards
+
+- **Asked:** To remove the dark number covers on the project cards (I found them ugly) and to give the projects without a picture cute line-art illustrations instead.
+- **Agent produced:** Six SVG line drawings generated with a Python script, in the site's colors: a shopping basket with a price tag, a heart shield with a baby bottle and smartwatch, a house with tokens and coins, a satellite orbiting the Earth, a sun with a solar panel and wind turbine, and photos sorted into two groups. They replace the number covers, whose styles were removed.
+- **Checked or changed:** The illustrations show only themes, with no data or company details. The highlights bar and resume-style About section were kept. The home page fits 375 px and all seven card images load.
