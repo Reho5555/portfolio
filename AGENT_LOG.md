@@ -58,3 +58,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** Starlink's 111 launches had nothing to do with me and should not headline a card, and many headings were generic or beside the point.
 - **Agent produced:** Rewrote every project card's description to say what I did on that project. Replaced generic headings ("The problem", "The question", "Limits", "Conclusion" and others) with specific ones that name my part where I had one. Changed the home headline to "I turn finance and insurance questions into data-driven decisions." Removed Starlink from the LEO page's search and preview description.
 - **Checked or changed:** Each new card sentence repeats only a role already stated on that project page (for example "co-wrote" for the fund, where I wrote my sections with a teammate). No numbers were added and no sections were removed. All nine pages still fit 375 px and 1280 px.
+## 2026-12-17: Cards and headings describe the projects
+
+- **Asked:** The cards and headings should say what each project is, not what my part was. My screenshot still showed the "111 Starlink launches" cover.
+- **Agent produced:** Rewrote all eight card descriptions as one-sentence summaries of the project. Removed "My part", "My section" and other first-person wording from the section headings (my role stays in each page's information box). Renamed the LEO launch section "Launch activity, 2018–2026".
+- **Checked or changed:** The live site had already dropped the 111 cover; the screenshot came from a cached copy in my browser. The card text uses only facts already on each page. All nine pages fit 375 px and 1280 px.
