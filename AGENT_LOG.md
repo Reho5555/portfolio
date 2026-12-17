@@ -63,3 +63,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** The cards and headings should say what each project is, not what my part was. My screenshot still showed the "111 Starlink launches" cover.
 - **Agent produced:** Rewrote all eight card descriptions as one-sentence summaries of the project. Removed "My part", "My section" and other first-person wording from the section headings (my role stays in each page's information box). Renamed the LEO launch section "Launch activity, 2018–2026".
 - **Checked or changed:** The live site had already dropped the 111 cover; the screenshot came from a cached copy in my browser. The card text uses only facts already on each page. All nine pages fit 375 px and 1280 px.
+## 2026-12-17: Teammate names hidden and one consistent layout
+
+- **Asked:** To hide my teammates' full names on the coffee project slides, and to make the whole layout consistent.
+- **Agent produced:** On coffee slides 1 and 3, covered each teammate's name with the slide's own background color and wrote "Teammate" in the slide's font; my own name stays. On the coffee page, the team is now "Four students" in both the information box and the credit. Added line illustrations for the coffee and home-price projects so all eight home-page cards share one size and style in a four-column grid. Every project page now opens with its illustration as a banner, and every information box starts with "Team" and "My role". Two eyebrows were aligned to the "type · context · year" pattern.
+- **Checked or changed:** No teammate names remain in the repository's pages or slide images. All nine pages fit at 375, 800 and 1280 px, the menu opens, and every image loads.
