@@ -40,10 +40,11 @@
   <main id="main" class="wrap narrow">
     <a class="back" href="../index.html#work">&larr; All projects</a>
     <article class="project">
+      <figure class="project-art"><img src="../assets/img/illus-coffee.svg" alt="" width="320" height="180"></figure>
       <p class="eyebrow">Team project · BADM 554 Enterprise Database Management · Fall 2026</p>
       <h1>Where Should a Coffee Chain Open Next in Chicago?</h1>
       <p class="lede">A four-person team built a data warehouse from four public Chicago datasets and ranked all 77 community areas for a coffee chain's expansion manager. Our answer: visit Irving Park and Austin first.</p>
-      <dl class="meta"><div><dt>Team</dt><dd>AN2 Team 01 “Matcha Mousse”: Jia-Yun Liu, Kai-Yi Lee, Yiqing Liu, Yanbing Zhao</dd></div><div><dt>My part</dt><dd>The CTA rail-ridership pipeline, the validation checks, and presenting the validation slide</dd></div><div><dt>Tools</dt><dd>SQL, DuckDB, BigQuery, Python (pandas), Parquet</dd></div><div><dt>Data</dt><dd>American Community Survey 2019–2023, CTA ‘L’ ridership 2025, Cook County parcels 2024, Chicago business licenses (as of 2026-09-08)</dd></div></dl>
+      <dl class="meta"><div><dt>Team</dt><dd>Four students</dd></div><div><dt>My role</dt><dd>The CTA rail-ridership pipeline, the validation checks, and presenting the validation slide</dd></div><div><dt>Tools</dt><dd>SQL, DuckDB, BigQuery, Python (pandas), Parquet</dd></div><div><dt>Data</dt><dd>American Community Survey 2019–2023, CTA ‘L’ ridership 2025, Cook County parcels 2024, Chicago business licenses (as of 2026-09-08)</dd></div></dl>
 
 <h2>The business question</h2>
 <p>Which Chicago community areas combine strong resident demand, high rail foot traffic and commercial space, but relatively few existing coffee shops? The stakeholder is an expansion manager who needs a short list of neighborhoods for site visits.</p>
@@ -97,7 +98,7 @@
   <li>Demand and space are totals, not per-resident rates, so larger areas score higher on them.</li>
   <li>The sources cover different periods (census 2019–2023, parcels 2024, rail 2025, licenses 2026). Each period is kept in its own column rather than hidden behind the evaluation year.</li>
 </ul>
-<p class="credit">Team work by Jia-Yun Liu, Kai-Yi Lee, Yiqing Liu and Yanbing Zhao for BADM 554 at the University of Illinois Urbana-Champaign. Data: U.S. Census Bureau American Community Survey; Chicago Transit Authority and City of Chicago Data Portal; Cook County Assessor; City of Chicago business licenses. Claude Code drafted the build script, data contract and ranking query; the team changed its station-boundary rule, chose the weights and recomputed every score independently, as disclosed on the final slide.</p>
+<p class="credit">Team project by four students for BADM 554 at the University of Illinois Urbana-Champaign. Data: U.S. Census Bureau American Community Survey; Chicago Transit Authority and City of Chicago Data Portal; Cook County Assessor; City of Chicago business licenses. Claude Code drafted the build script, data contract and ranking query; the team changed its station-boundary rule, chose the weights and recomputed every score independently, as disclosed on the final slide.</p>
 
     </article>
     <nav class="pager" aria-label="More projects"><span></span><a class="next" href="college-town-home-prices.html"><span>Next</span>College-Town Home Prices Dashboard</a></nav>
