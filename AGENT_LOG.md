@@ -43,3 +43,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** Some slide images were still in Chinese, and the site should look more professional.
 - **Agent produced:** Replaced the three Chinese slide images (maternity three stages, maternity app mock-ups, TokenEstate process) with English diagrams built in HTML and CSS. Their wording is translated from the slides, with nothing added. On the home page, added a highlights bar under the headline, cover panels for the six cards that had no picture, and a resume-style About section (education, experience, honors) taken from my resume.
 - **Checked or changed:** The card covers use only figures already on the project pages (2nd place, 111 launches in 2025, 3 tranches, 5 scenes, 4 analyses); no practicum data appears. All nine pages were checked at 375 px and 1280 px: no sideways scrolling, the menu opens, no broken links or images, and no Chinese text remains.
+## 2026-12-17: Site icon, link previews and a 404 page
+
+- **Asked:** To add a site icon, link previews for social sharing, and a custom 404 page.
+- **Agent produced:** A "KL" icon in the site's colors (SVG, plus PNG versions for older browsers and phones); Open Graph and Twitter tags on all nine pages, reusing each page's existing title and description, with one shared preview image; and a 404 page in the site's style that points visitors to the home page and the project list.
+- **Checked or changed:** All nine pages still fit 375 px; each page's icons load and its preview tags show the right title and URL. The 404 page uses absolute /portfolio/ paths so it also works for missing pages inside projects/, so it was checked on the live site after pushing.
