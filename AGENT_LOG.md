@@ -33,3 +33,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** To revise the home page so it says what I studied, what I have done and what I do now, using my resume.
 - **Agent produced:** A new headline, introduction, About section (now, before, competitions and research, interests), skills and contact line, drawn from my resume: NCCU B.B.A. in Risk Management and Insurance with the FinTech and AI programs, the CTBC Bank internship, competition results, club research and volunteering, and the Illinois MSBA.
 - **Checked or changed:** No phone number, email or other private details from the resume were added. The home page still fits 375 px without sideways scrolling.
+## 2026-12-17: English only
+
+- **Asked:** To change every piece of Chinese text on the site to English.
+- **Agent produced:** Removed the Chinese company names from the Taiwan supplier table on the LEO satellite page, keeping the English names. One supplier had no English name in my source deck, and none could be confirmed, so it is described as a fiber-optic component maker with its stock ticker (7717, from Taiwanese news coverage) rather than a guessed name.
+- **Checked or changed:** A search of every page and the README found no Chinese characters left. The page still fits 375 px.
