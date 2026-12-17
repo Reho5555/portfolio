@@ -53,3 +53,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** To remove the dark number covers on the project cards (I found them ugly) and to give the projects without a picture cute line-art illustrations instead.
 - **Agent produced:** Six SVG line drawings generated with a Python script, in the site's colors: a shopping basket with a price tag, a heart shield with a baby bottle and smartwatch, a house with tokens and coins, a satellite orbiting the Earth, a sun with a solar panel and wind turbine, and photos sorted into two groups. They replace the number covers, whose styles were removed.
 - **Checked or changed:** The illustrations show only themes, with no data or company details. The highlights bar and resume-style About section were kept. The home page fits 375 px and all seven card images load.
+## 2026-12-17: Headings and card text about my own work
+
+- **Asked:** Starlink's 111 launches had nothing to do with me and should not headline a card, and many headings were generic or beside the point.
+- **Agent produced:** Rewrote every project card's description to say what I did on that project. Replaced generic headings ("The problem", "The question", "Limits", "Conclusion" and others) with specific ones that name my part where I had one. Changed the home headline to "I turn finance and insurance questions into data-driven decisions." Removed Starlink from the LEO page's search and preview description.
+- **Checked or changed:** Each new card sentence repeats only a role already stated on that project page (for example "co-wrote" for the fund, where I wrote my sections with a teammate). No numbers were added and no sections were removed. All nine pages still fit 375 px and 1280 px.
