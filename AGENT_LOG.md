@@ -68,3 +68,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** To hide my teammates' full names on the coffee project slides, and to make the whole layout consistent.
 - **Agent produced:** On coffee slides 1 and 3, covered each teammate's name with the slide's own background color and wrote "Teammate" in the slide's font; my own name stays. On the coffee page, the team is now "Four students" in both the information box and the credit. Added line illustrations for the coffee and home-price projects so all eight home-page cards share one size and style in a four-column grid. Every project page now opens with its illustration as a banner, and every information box starts with "Team" and "My role". Two eyebrows were aligned to the "type · context · year" pattern.
 - **Checked or changed:** No teammate names remain in the repository's pages or slide images. All nine pages fit at 375, 800 and 1280 px, the menu opens, and every image loads.
+## 2026-12-17: Cache-safe stylesheet links
+
+- **Asked:** A screenshot of the home-price card showed "$889k$410k$230k" as plain text over an empty white box.
+- **Agent produced:** Found that the live site was already correct. My browser had combined a cached copy of an older home page (GitHub Pages lets browsers keep pages for 10 minutes) with the newer stylesheet, which no longer styles that old block. Added a version tag (?v=20261217) to the stylesheet and script links on all ten pages, so a page always loads the stylesheet version it was published with.
+- **Checked or changed:** All nine pages still load the styles, open the menu and fit 375 px.
