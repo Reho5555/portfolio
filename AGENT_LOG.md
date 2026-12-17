@@ -38,3 +38,8 @@ A record of every session with my AI coding agent, as the course syllabus asks f
 - **Asked:** To change every piece of Chinese text on the site to English.
 - **Agent produced:** Removed the Chinese company names from the Taiwan supplier table on the LEO satellite page, keeping the English names. One supplier had no English name in my source deck, and none could be confirmed, so it is described as a fiber-optic component maker with its stock ticker (7717, from Taiwanese news coverage) rather than a guessed name.
 - **Checked or changed:** A search of every page and the README found no Chinese characters left. The page still fits 375 px.
+## 2026-12-17: English diagrams and a design pass
+
+- **Asked:** Some slide images were still in Chinese, and the site should look more professional.
+- **Agent produced:** Replaced the three Chinese slide images (maternity three stages, maternity app mock-ups, TokenEstate process) with English diagrams built in HTML and CSS. Their wording is translated from the slides, with nothing added. On the home page, added a highlights bar under the headline, cover panels for the six cards that had no picture, and a resume-style About section (education, experience, honors) taken from my resume.
+- **Checked or changed:** The card covers use only figures already on the project pages (2nd place, 111 launches in 2025, 3 tranches, 5 scenes, 4 analyses); no practicum data appears. All nine pages were checked at 375 px and 1280 px: no sideways scrolling, the menu opens, no broken links or images, and no Chinese text remains.
