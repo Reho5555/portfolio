@@ -186,15 +186,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 .r-org { grid-column: 1 / -1; font-size: 0.93rem; color: var(--ink-2); }
 .r-desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
 
-/* Card covers */
-.cover { display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: #fff; background: #234e4b; }
-.cover b { font-family: var(--serif); font-weight: 650; font-size: 2.6rem; line-height: 1; letter-spacing: -0.02em; }
-.cover small { margin-top: 8px; font-size: 0.82rem; letter-spacing: 0.02em; opacity: 0.85; }
-.cover.c-teal { background: linear-gradient(135deg, #1d4744, #0f5e5a); }
-.cover.c-coffee { background: linear-gradient(135deg, #5b2f14, #8a4b22); }
-.cover.c-ink { background: linear-gradient(135deg, #1f1b16, #3d342b); }
-.cover.c-olive { background: linear-gradient(135deg, #3f4a2e, #5f6b43); }
-
 /* Project diagrams */
 .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 6px; }
 .stage { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; padding: 18px 18px 20px; }
@@ -222,7 +213,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
   .stages, .quotes { grid-template-columns: 1fr; }
   .resume li { grid-template-columns: 1fr; }
   .r-when { text-align: left; }
-  .cover b { font-size: 2.2rem; }
 }
 
 /* Responsive */
